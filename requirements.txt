@@ -8,3 +8,5 @@ packaging==26.4
 pycparser==3.12
 PyYAML==6.0.5
 resolvelib==1.2.1
+
+pytest

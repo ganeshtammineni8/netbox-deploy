@@ -1,3 +1,14 @@
+- name: Check the data first
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Stop here if the VLAN list has problems
+      ansible.builtin.command:
+        cmd: "{{ ansible_playbook_python }} validate.py"
+        chdir: "{{ playbook_dir }}"
+      changed_when: false
+      check_mode: false
+
 - name: Make sure every VLAN exists on the switches
   hosts: switches
   gather_facts: false
