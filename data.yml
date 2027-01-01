@@ -3,5 +3,5 @@ vlans:
     name: USERS
   - id: 20
     name: VOICE
-  - id: 20
+  - id: 40
     name: SERVERS
