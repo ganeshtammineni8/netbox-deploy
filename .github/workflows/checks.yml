@@ -1,0 +1,29 @@
+name: Checks
+
+on: [push, pull_request]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Install Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Install the tools
+        run: |
+          pip install -r requirements.txt
+          ansible-galaxy collection install -r requirements.yml
+
+      - name: Check the VLAN data
+        run: python validate.py
+
+      - name: Run the tests
+        run: python -m pytest
+
+      - name: Check the playbooks are written correctly
+        run: ansible-playbook deploy.yml rollback.yml --syntax-check
