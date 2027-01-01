@@ -1,0 +1,14 @@
+- name: Make sure every VLAN exists on the switches
+  hosts: switches
+  gather_facts: false
+  vars_files:
+    - data.yml
+  tasks:
+    - name: Create or update each VLAN
+      nokia.srlinux.config:
+        update:
+          - path: "/network-instance[name={{ item.name }}]"
+            value:
+              type: mac-vrf
+              description: "VLAN {{ item.id }}"
+      loop: "{{ vlans }}"

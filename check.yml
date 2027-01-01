@@ -1,0 +1,14 @@
+- name: Can Ansible reach the switches?
+  hosts: switches
+  gather_facts: false
+  tasks:
+    - name: Ask for the version
+      nokia.srlinux.cli:
+        commands:
+          - show version
+        output_format: text
+      register: answer
+
+    - name: Show the answer
+      ansible.builtin.debug:
+        var: answer.result[0].splitlines()
