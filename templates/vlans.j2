@@ -1,0 +1,4 @@
+{% for vlan in vlans %}
+set / network-instance {{ vlan.name }} type mac-vrf
+set / network-instance {{ vlan.name }} description "VLAN {{ vlan.id }}"
+{% endfor %}

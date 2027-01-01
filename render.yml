@@ -1,0 +1,17 @@
+- name: Turn the data into switch commands
+  hosts: localhost
+  gather_facts: false
+  vars_files:
+    - data.yml
+  tasks:
+    - name: Make the output folder
+      ansible.builtin.file:
+        path: build
+        state: directory
+        mode: "0755"
+
+    - name: Fill in the template
+      ansible.builtin.template:
+        src: templates/vlans.j2
+        dest: build/vlans.cfg
+        mode: "0644"
