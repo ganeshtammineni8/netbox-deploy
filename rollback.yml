@@ -1,0 +1,10 @@
+- name: Go back to the newest checkpoint
+  hosts: switches
+  gather_facts: false
+  tasks:
+    - name: Revert to checkpoint 0
+      nokia.srlinux.config:
+        datastore: tools
+        update:
+          - path: "/system/configuration/checkpoint[id=0]/revert"
+      changed_when: true

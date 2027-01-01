@@ -15,6 +15,14 @@
   vars_files:
     - data.yml
   tasks:
+    - name: Take a checkpoint before the change
+      nokia.srlinux.config:
+        datastore: tools
+        update:
+          - path: /system/configuration/generate-checkpoint
+            value:
+              name: "before-deploy-{{ now(fmt='%Y%m%d-%H%M%S') }}"
+
     - name: Create or update each VLAN
       nokia.srlinux.config:
         update:
